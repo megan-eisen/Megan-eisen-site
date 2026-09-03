@@ -199,10 +199,10 @@ export interface Role {
   org: string;
 }
 export const TIMELINE: Role[] = [
-  { date: '2026 – Present', role: 'Founder', org: 'Óptimo' },
+  { date: '2026 – Present', role: 'Operating Partner, Advisor & Founder', org: 'Óptimo' },
   {
-    date: '2024 – 2026',
-    role: 'Executive Director, Head of Dining Product & Design',
+    date: '2024 – 2025',
+    role: 'Executive Director & Head of Dining Product Experience',
     org: 'JPMorganChase',
   },
   {
