@@ -10,6 +10,13 @@ export default defineConfig({
   // Trailing slashes: GitHub Pages serves /optimo/ — keep links and the
   // sitemap consistent with that so canonicals don't fight the 301.
   trailingSlash: 'ignore',
+  // Legacy URLs Google still crawls as 404s. The current site uses homepage
+  // anchor sections instead of standalone pages, so point these at them.
+  // Static output emits a redirect page (meta-refresh + canonical) per path.
+  redirects: {
+    '/work': '/#work',
+    '/contact': '/#contact',
+  },
   integrations: [
     sitemap({
       lastmod: new Date(),
