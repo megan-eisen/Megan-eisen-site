@@ -15,8 +15,16 @@ import {
   EMAIL_RESUME_BODY,
   WALKTHROUGH_SUBJECT_PREFIX,
   EMAIL_WALKTHROUGH_BODY,
+  OPTIMO_INTRO_MAILTO,
+  BOOKING_URL,
 } from '../lib/site';
 import { person, website, graph } from '../lib/schema';
+
+// "Book an intro call" CTA: same destination and behaviour as on /optimo.
+const bookingHref = BOOKING_URL || OPTIMO_INTRO_MAILTO;
+const bookingIsExternal = bookingHref.startsWith('http');
+const bookingTarget = bookingIsExternal ? '_blank' : undefined;
+const bookingRel = bookingIsExternal ? 'noopener noreferrer' : undefined;
 
 const homeCity = CITIES.filter((c) => c.home);
 const others = CITIES.filter((c) => !c.home);
@@ -45,7 +53,7 @@ const personSchema = graph([person, website]);
 ---
 
 <Base
-  title="Megan Eisen — Product, Design & Business Ops Executive"
+  title="Megan Eisen, Product, Design & Business Ops Executive"
   description="Twenty years leading business, product, and customer experience — from founder-led companies to Fortune 500. Founder of the advisory practice Óptimo."
   wrMax="1180px"
   ogImage="/og-megan.jpg"
@@ -630,9 +638,12 @@ const personSchema = graph([person, website]);
         </p>
         <a
           data-mag
-          href="/optimo"
+          href={bookingHref}
+          target={bookingTarget}
+          rel={bookingRel}
+          data-book-cta="home"
           style="display:inline-flex;align-items:center;gap:0.5rem;background:var(--cy);color:var(--ink);text-decoration:none;padding:0.92rem 1.7rem;font:600 0.92rem/1 'Hanken Grotesk';margin-top:1.6rem;position:relative;transition:transform .15s;"
-          >See Óptimo →</a
+          >Book an intro call →</a
         >
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.8rem;position:relative;">
           <span
@@ -764,4 +775,19 @@ const personSchema = graph([person, website]);
     });
   }
   btns.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tabBtn!)));
+</script>
+
+<!-- Fire a clean GA4 conversion event when a booking CTA is clicked. CTAs open
+     in a new tab, so the page isn't unloaded and the beacon sends reliably.
+     No-ops when gtag isn't present (dev, or analytics disabled). -->
+<script>
+  document.querySelectorAll('[data-book-cta]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'book_intro_call', {
+        cta_location: el.getAttribute('data-book-cta'),
+        link_url: el.getAttribute('href'),
+      });
+    });
+  });
 </script>

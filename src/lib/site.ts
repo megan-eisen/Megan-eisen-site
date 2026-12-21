@@ -192,26 +192,22 @@ export const QAS_GALLERY: GallerySlot[] = [
   { slot: 'qas-ds', ph: 'Design system – components & tokens' },
 ];
 
-// --- Megan page: career timeline ---
+// --- Megan page: career timeline (titles + dates mirror LinkedIn) ---
 export interface Role {
   date: string;
   role: string;
   org: string;
 }
 export const TIMELINE: Role[] = [
-  { date: '2026 – Present', role: 'Operating Partner, Advisor & Founder', org: 'Óptimo' },
   {
-    date: '2024 – 2025',
-    role: 'Executive Director & Head of Dining Product Experience',
-    org: 'JPMorganChase',
+    date: 'Mar 2026 – Present',
+    role: 'Executive & Founder Advisor, Product & Operations',
+    org: 'Óptimo',
   },
-  {
-    date: '2022 – 2024',
-    role: 'Chief Experience Officer',
-    org: 'The Infatuation',
-  },
-  { date: '2021 – 2022', role: 'Vice President, Product & Design', org: 'The Infatuation & Zagat' },
-  { date: '2019 – 2021', role: 'Head of Product Design & Ops', org: 'Avero' },
+  { date: 'Dec 2023 – Dec 2025', role: 'Chief Experience Officer', org: 'JPMorganChase' },
+  { date: 'Jan 2022 – Dec 2023', role: 'Vice President, Product Design', org: 'JPMorganChase' },
+  { date: 'Mar 2021 – Jan 2022', role: 'Director, Product Design', org: 'The Infatuation' },
+  { date: 'Mar 2019 – Mar 2021', role: 'Head of UX', org: 'Avero' },
 ];
 
 // --- Óptimo page: "Who it's for" callout cards ---
