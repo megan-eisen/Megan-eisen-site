@@ -52,8 +52,10 @@ const heroWords: { text: string; accent?: boolean }[] = [
 const personSchema = graph([person, website]);
 ---
 
+{/* The non-breaking space (\u00A0) in the name stops Safari trimming "Megan Eisen"
+    from the tab when other open tabs start with the same words. */}
 <Base
-  title="Megan Eisen, Product, Design & Business Ops Executive"
+  title={`Megan\u00A0Eisen — Product, Design & Business Ops Executive`}
   description="Twenty years leading business, product, and customer experience — from founder-led companies to Fortune 500. Founder of the advisory practice Óptimo."
   wrMax="1180px"
   ogImage="/og-megan.jpg"
